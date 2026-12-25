@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuickBite | Pre-order before you arrive</title>
+  <style>
+    :root { --green:#176b4d; --dark:#18231e; --cream:#fffaf1; --muted:#68736d; --line:#e8e5dc; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Arial,Helvetica,sans-serif; color:var(--dark); background:#f7f8f4; }
+    header { background:var(--cream); border-bottom:1px solid var(--line); }
+    .wrap { width:min(1100px,92%); margin:auto; }
+    .nav { display:flex; align-items:center; justify-content:space-between; padding:20px 0; }
+    .logo { font-size:1.35rem; font-weight:800; color:var(--green); }
+    .tag { color:var(--muted); font-size:.9rem; }
+    .hero { padding:48px 0 38px; display:grid; grid-template-columns:1.4fr .8fr; gap:24px; align-items:center; }
+    .hero h1 { font-size:clamp(2rem,5vw,3.5rem); line-height:1.05; margin:8px 0 14px; }
+    .hero p { color:var(--muted); line-height:1.6; max-width:570px; }
+    .pill { display:inline-block; background:#e5f1e9; color:var(--green); padding:7px 12px; border-radius:30px; font-size:.8rem; font-weight:700; }
+    .hero-card { background:#e5f1e9; border-radius:22px; padding:26px; text-align:center; font-size:4rem; }
+    .hero-card p { margin:8px 0 0; font-size:.95rem; }
+    main { padding:12px 0 55px; }
+    .section-head { display:flex; justify-content:space-between; align-items:end; gap:15px; margin:20px 0; }
+    h2 { margin:0; font-size:1.6rem; }
+    .muted { color:var(--muted); font-size:.9rem; }
+    .layout { display:grid; grid-template-columns:1.6fr .9fr; gap:24px; align-items:start; }
+    .menu { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+    .item, .panel { background:white; border:1px solid var(--line); border-radius:16px; }
+    .item { padding:17px; display:flex; flex-direction:column; }
+    .food { height:105px; display:grid; place-items:center; background:#f5f3eb; border-radius:12px; font-size:3.5rem; margin-bottom:14px; }
+    .item h3 { margin:0 0 6px; font-size:1.05rem; }
+    .item p { color:var(--muted); font-size:.86rem; line-height:1.45; margin:0 0 14px; flex:1; }
+    .item-bottom { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+    .price { font-weight:800; }
+    button { border:0; border-radius:9px; padding:10px 14px; background:var(--green); color:white; font-weight:700; cursor:pointer; }
+    button:hover { filter:brightness(.92); }
+    button:focus, input:focus { outline:3px solid #a9d6bd; outline-offset:2px; }
+    .panel { padding:20px; position:sticky; top:16px; }
+    .panel h2 { font-size:1.25rem; margin-bottom:14px; }
+    .empty { color:var(--muted); font-size:.9rem; padding:12px 0; }
+    .cart-row { display:flex; justify-content:space-between; gap:12px; padding:10px 0; border-bottom:1px solid var(--line); font-size:.9rem; }
+    .qty { display:flex; align-items:center; gap:8px; white-space:nowrap; }
+    .qty button { padding:3px 8px; }
+    .total { display:flex; justify-content:space-between; font-weight:800; padding:16px 0; font-size:1.05rem; }
+    label { display:block; font-size:.85rem; font-weight:700; margin:12px 0 6px; }
+    input { width:100%; border:1px solid #d8ddd8; border-radius:9px; padding:11px; font:inherit; }
+    .submit { width:100%; margin-top:16px; padding:13px; }
+    .notice { background:#fff7df; color:#745a13; border-radius:10px; padding:11px; font-size:.78rem; line-height:1.45; margin-top:13px; }
+    #confirmation { display:none; margin-top:14px; background:#e5f1e9; color:#15583f; border-radius:10px; padding:13px; line-height:1.5; font-size:.9rem; }
+    footer { text-align:center; padding:22px; color:var(--muted); font-size:.82rem; border-top:1px solid var(--line); background:var(--cream); }
+    @media(max-width:760px) { .hero,.layout { grid-template-columns:1fr; } .hero { padding-top:30px; } .hero-card { display:none; } .panel { position:static; } }
+    @media(max-width:480px) { .menu { grid-template-columns:1fr; } .section-head { align-items:start; flex-direction:column; } }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="logo">🍃 QuickBite</div>
+    <div class="tag">Order ahead. Arrive hungry. Eat sooner.</div>
+  </div>
+</header>
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <span class="pill">SMART RESTAURANT PRE-ORDERING</span>
+      <h1>Your food, ready when you arrive.</h1>
+      <p>Skip the waiting time. Choose your favourite dishes, add them to your cart and tell us when you plan to reach the restaurant.</p>
+      <a href="#menu"><button type="button">Explore the menu</button></a>
+    </div>
+    <div class="hero-card">🥗🍔🍕<p>Freshly prepared for your arrival</p></div>
+  </section>
+  <main>
+    <div class="section-head" id="menu">
+      <div><h2>Today's menu</h2><div class="muted">Sample menu — update dishes and prices for your restaurant.</div></div>
+      <span class="pill">6 popular items</span>
+    </div>
+    <div class="layout">
+      <section class="menu" aria-label="Food menu">
+        <article class="item"><div class="food">🍔</div><h3>Classic Veg Burger</h3><p>Crispy vegetable patty, lettuce and house sauce.</p><div class="item-bottom"><span class="price">₹120</span><button onclick="addToCart('Classic Veg Burger',120)">Add +</button></div></article>
+        <article class="item"><div class="food">🍕</div><h3>Margherita Pizza</h3><p>Cheese, tomato and fresh basil on a crisp base.</p><div class="item-bottom"><span class="price">₹220</span><button onclick="addToCart('Margherita Pizza',220)">Add +</button></div></article>
+        <article class="item"><div class="food">🍝</div><h3>White Sauce Pasta</h3><p>Creamy pasta with herbs and seasonal vegetables.</p><div class="item-bottom"><span class="price">₹180</span><button onclick="addToCart('White Sauce Pasta',180)">Add +</button></div></article>
+        <article class="item"><div class="food">🥪</div><h3>Grilled Sandwich</h3><p>Toasted sandwich with vegetables and cheese.</p><div class="item-bottom"><span class="price">₹100</span><button onclick="addToCart('Grilled Sandwich',100)">Add +</button></div></article>
+        <article class="item"><div class="food">🍟</div><h3>French Fries</h3><p>Golden, crispy fries with a seasoning sprinkle.</p><div class="item-bottom"><span class="price">₹80</span><button onclick="addToCart('French Fries',80)">Add +</button></div></article>
+        <article class="item"><div class="food">🥤</div><h3>Fresh Lime Soda</h3><p>Refreshing lime drink, sweet or salted.</p><div class="item-bottom"><span class="price">₹60</span><button onclick="addToCart('Fresh Lime Soda',60)">Add +</button></div></article>
+      </section>
+      <aside class="panel">
+        <h2>Your pre-order</h2>
+        <div id="cart"><div class="empty">Your cart is empty. Add a dish to get started.</div></div>
+        <div class="total"><span>Total</span><span id="total">₹0</span></div>
+        <form id="orderForm">
+          <label for="customer">Your name</label><input id="customer" required placeholder="Enter your name">
+          <label for="phone">Phone number</label><input id="phone" required type="tel" pattern="[0-9+\-\s]{8,15}" placeholder="Enter your phone number">
+          <label for="arrival">Expected arrival time</label><input id="arrival" required type="time">
+          <button class="submit" type="submit">Place pre-order</button>
+        </form>
+        <div id="confirmation" role="status"></div>
+        <div class="notice"><strong>Project demo:</strong> This sample shows the ordering flow in your browser. It does not send orders to a restaurant or save them to a database. A backend or order-management service is needed for real orders.</div>
+      </aside>
+    </div>
+  </main>
+</div>
+<footer>QuickBite Pre-Ordering Demo · A student web development project</footer>
+<script>
+  const cart = {};
+  const money = n => "₹" + n;
+  function addToCart(name, price) {
+    if (!cart[name]) cart[name] = { price, qty: 0 };
+    cart[name].qty++;
+    renderCart();
+  }
+  function changeQty(name, amount) {
+    if (!cart[name]) return;
+    cart[name].qty += amount;
+    if (cart[name].qty <= 0) delete cart[name];
+    renderCart();
+  }
+  function renderCart() {
+    const names = Object.keys(cart);
+    const cartEl = document.getElementById("cart");
+    if (!names.length) cartEl.innerHTML = '<div class="empty">Your cart is empty. Add a dish to get started.</div>';
+    else cartEl.innerHTML = names.map(name => `
+      <div class="cart-row">
+        <span>${name}<br><small>${money(cart[name].price)} each</small></span>
+        <span class="qty"><button type="button" aria-label="Remove one ${name}" onclick="changeQty('${name}',-1)">−</button>${cart[name].qty}<button type="button" aria-label="Add one ${name}" onclick="changeQty('${name}',1)">+</button></span>
+      </div>`).join("");
+    const total = names.reduce((sum, name) => sum + cart[name].price * cart[name].qty, 0);
+    document.getElementById("total").textContent = money(total);
+  }
+  document.getElementById("orderForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+    const names = Object.keys(cart);
+    if (!names.length) { alert("Please add at least one food item."); return; }
+    const customer = document.getElementById("customer").value.trim();
+    const arrival = document.getElementById("arrival").value;
+    const total = names.reduce((sum, name) => sum + cart[name].price * cart[name].qty, 0);
+    const summary = names.map(name => `${name} × ${cart[name].qty}`).join(", ");
+    const box = document.getElementById("confirmation");
+    box.style.display = "block";
+    box.textContent = `Demo order prepared for ${customer}: ${summary}. Total: ${money(total)}. Expected arrival: ${arrival}. This is a local demo only; the restaurant has not received this order.`;
+  });
+</script>
+</body>
+</html>
